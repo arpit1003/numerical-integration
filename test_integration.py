@@ -16,6 +16,14 @@ class TestIntegration(unittest.TestCase):
     def test_sine_integral(self):
         self.assertAlmostEqual(simpson(math.sin, 0, math.pi, 100), 2, delta=1e-7)
 
+    def test_simpson_is_exact_for_cubic(self):
+        self.assertAlmostEqual(simpson(lambda x: x**3, 0, 2, 2), 4)
+
+    def test_convergence_orders(self):
+        for method, order in ((trapezoidal, 2), (simpson, 4)):
+            coarse, fine = (abs(method(math.sin, 0, math.pi, n) - 2) for n in (20, 40))
+            self.assertAlmostEqual(math.log2(coarse / fine), order, delta=0.05)
+
     def test_reversed_limits(self):
         self.assertAlmostEqual(simpson(lambda x: x**2, 1, 0, 10), -1 / 3)
 
