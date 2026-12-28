@@ -1,112 +1,49 @@
-# Python String Calculator
+# Numerical integration
 
-A Python implementation of a string calculator that parses and evaluates mathematical expressions provided as strings.
+Trapezoidal and Simpson's rules in plain Python, compared with exact integrals to show how fast each method converges.
 
-## Overview
+## Convergence
 
-The Python String Calculator is a utility library that takes string-based mathematical expressions and computes their results. It handles basic arithmetic operations and provides a clean, simple API for expression evaluation.
+Integral of sin(x) from 0 to π, exact value 2:
 
-## Features
+| Intervals | Trapezoidal error | Simpson error |
+|---:|---:|---:|
+| 10 | 1.648e-02 | 1.095e-04 |
+| 20 | 4.114e-03 | 6.784e-06 |
+| 40 | 1.028e-03 | 4.231e-07 |
 
-- Parse and evaluate mathematical expressions from strings
-- Support for basic arithmetic operations
-- Comprehensive test coverage with pytest
-- Type hints for better code clarity
-- Development-ready with code quality tools
+Doubling the number of intervals cuts the trapezoidal error by about 4 and the Simpson error by about 16. This matches the theory: the methods are second and fourth order.
 
-## Installation
+## Run it
 
-### Prerequisites
-
-- Python 3.7 or higher
-- pip (Python package manager)
-
-### Setup
-
-1. Clone the repository:
-```bash
-git clone https://github.com/arpit1003/Python-string-calculaor.git
-cd Python-string-calculaor
-```
-
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-## Usage
-
-```python
-from string_calculator import calculate
-
-result = calculate("2 + 2")
-print(result)  # Output: 4
-```
-
-## Development
-
-### Project Structure
-
-```
-.
-├── src/                 # Source code
-├── tests/              # Test suite
-├── requirements.txt    # Project dependencies
-├── pytest.ini         # Pytest configuration
-├── LICENSE            # Apache 2.0 License
-└── README.md          # This file
-```
-
-### Running Tests
-
-Run the test suite using pytest:
+Python 3.9 or newer, no other dependencies.
 
 ```bash
-pytest
+python integration.py
+python integration.py --function sine --a 0 --b 3.141592653589793 --n 20
 ```
 
-For coverage report:
+| Option | Meaning | Default |
+|---|---|---|
+| `--function` | `square`, `sine` or `exp` | `square` |
+| `--a`, `--b` | Lower and upper limits | 0, 1 |
+| `--n` | Number of intervals (even, at least 2) | 10 |
+
+## Method
+
+With step size h = (b − a)/n and points xᵢ = a + ih:
+
+- **Trapezoidal:** h [f(a)/2 + f(x₁) + ··· + f(xₙ₋₁) + f(b)/2]
+- **Simpson:** h/3 [f(a) + 4f(x₁) + 2f(x₂) + ··· + 4f(xₙ₋₁) + f(b)]
+
+## Tests
 
 ```bash
-pytest --cov=src
+python -m unittest discover -v
 ```
 
-### Code Quality
-
-Format your code with Black:
-
-```bash
-black src/ tests/
-```
-
-Sort imports with isort:
-
-```bash
-isort src/ tests/
-```
-
-Type checking with mypy:
-
-```bash
-mypy src/
-```
-
-## Dependencies
-
-- **pytest** >= 7.0.0 - Testing framework
-- **pytest-cov** >= 3.0.0 - Code coverage
-- **black** >= 22.0.0 - Code formatter
-- **isort** >= 5.0.0 - Import sorter
-- **mypy** >= 0.900 - Static type checker
+The tests cover known integrals, reversed and equal limits, and invalid interval counts.
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Author
-
-- [arpit1003](https://github.com/arpit1003)
+[Apache 2.0](LICENSE)
