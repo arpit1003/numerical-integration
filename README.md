@@ -1,18 +1,25 @@
 # Numerical integration
 
-Trapezoidal and Simpson's rules in plain Python, compared with exact integrals to show how fast each method converges.
+The composite trapezoidal and Simpson's rules in plain Python, with a check that each converges at its theoretical order.
+
+## Method
+
+With step size h = (b − a)/n and points xᵢ = a + ih:
+
+- **Trapezoidal:** h [f(a)/2 + f(x₁) + ··· + f(xₙ₋₁) + f(b)/2]
+- **Simpson:** h/3 [f(a) + 4f(x₁) + 2f(x₂) + ··· + 4f(xₙ₋₁) + f(b)], for even n
+
+For smooth functions the errors shrink like h² and h⁴.
 
 ## Convergence
 
 Integral of sin(x) from 0 to π, exact value 2:
 
-| Intervals | Trapezoidal error | Simpson error |
-|---:|---:|---:|
-| 10 | 1.648e-02 | 1.095e-04 |
-| 20 | 4.114e-03 | 6.784e-06 |
-| 40 | 1.028e-03 | 4.231e-07 |
-
-Doubling the number of intervals cuts the trapezoidal error by about 4 and the Simpson error by about 16. This matches the theory: the methods are second and fourth order.
+| Intervals | Trapezoidal error | Order | Simpson error | Order |
+|---:|---:|---:|---:|---:|
+| 10 | 1.648e-02 | | 1.095e-04 | |
+| 20 | 4.114e-03 | 2.00 | 6.784e-06 | 4.01 |
+| 40 | 1.028e-03 | 2.00 | 4.231e-07 | 4.00 |
 
 ## Run it
 
@@ -21,28 +28,16 @@ Python 3.9 or newer, no other dependencies.
 ```bash
 python integration.py
 python integration.py --function sine --a 0 --b 3.141592653589793 --n 20
-```
-
-| Option | Meaning | Default |
-|---|---|---|
-| `--function` | `square`, `sine` or `exp` | `square` |
-| `--a`, `--b` | Lower and upper limits | 0, 1 |
-| `--n` | Number of intervals (even, at least 2) | 10 |
-
-## Method
-
-With step size h = (b − a)/n and points xᵢ = a + ih:
-
-- **Trapezoidal:** h [f(a)/2 + f(x₁) + ··· + f(xₙ₋₁) + f(b)/2]
-- **Simpson:** h/3 [f(a) + 4f(x₁) + 2f(x₂) + ··· + 4f(xₙ₋₁) + f(b)]
-
-## Tests
-
-```bash
 python -m unittest discover -v
 ```
 
-The tests cover known integrals, reversed and equal limits, and invalid interval counts.
+`--function` accepts `square`, `sine` or `exp`. `--n` must be even.
+
+The tests check the convergence orders, that Simpson's rule is exact for cubics, reversed and equal limits, and invalid interval counts.
+
+## Limitations
+
+The step size is fixed, with no error estimate or adaptive refinement. The convergence orders assume a smooth function and are lost if it has kinks or singularities.
 
 ## License
 
