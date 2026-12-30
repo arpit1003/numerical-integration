@@ -1,9 +1,11 @@
 """Run with: python -m unittest discover -v"""
 
+import contextlib
+import io
 import math
 import unittest
 
-from integration import simpson, trapezoidal
+from integration import main, simpson, trapezoidal
 
 
 class TestIntegration(unittest.TestCase):
@@ -36,6 +38,18 @@ class TestIntegration(unittest.TestCase):
             trapezoidal(math.sin, 0, 1, 0)
         with self.assertRaises(ValueError):
             simpson(math.sin, 0, 1, 3)
+
+    def test_command_line_prints_both_methods(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            main(["--function", "exp", "--n", "4"])
+        self.assertIn("Exact integral: 1.7182818285", out.getvalue())
+        self.assertIn("Trapezoidal", out.getvalue())
+        self.assertIn("Simpson", out.getvalue())
+
+    def test_command_line_rejects_odd_n(self):
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            main(["--n", "3"])
 
 
 if __name__ == "__main__":

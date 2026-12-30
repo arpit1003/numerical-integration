@@ -3,7 +3,6 @@
 import argparse
 import math
 
-
 FUNCTIONS = {
     "square": (lambda x: x**2, lambda x: x**3 / 3),
     "sine": (math.sin, lambda x: -math.cos(x)),
@@ -33,13 +32,14 @@ def simpson(f, a, b, n):
     return h * total / 3
 
 
-def main():
+def main(argv=None):
+    """Command line: compare both methods with the exact integral."""
     parser = argparse.ArgumentParser(description="Explore numerical integration")
     parser.add_argument("--function", choices=FUNCTIONS, default="square")
     parser.add_argument("--a", type=float, default=0.0, help="lower limit")
     parser.add_argument("--b", type=float, default=1.0, help="upper limit")
     parser.add_argument("--n", type=int, default=10, help="number of intervals (even)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.n < 2 or args.n % 2:
         parser.error("--n must be an even integer of at least 2")

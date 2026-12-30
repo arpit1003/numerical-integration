@@ -33,7 +33,7 @@ python -m unittest discover -v
 
 `--function` accepts `square`, `sine` or `exp`. `--n` must be even.
 
-The tests check the convergence orders, that Simpson's rule is exact for cubics, reversed and equal limits, and invalid interval counts.
+The tests check the convergence orders, that Simpson's rule is exact for cubics, reversed and equal limits, invalid interval counts and the command line.
 
 ## Limitations
 
